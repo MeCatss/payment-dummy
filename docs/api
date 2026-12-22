@@ -1,0 +1,19 @@
+# API Contract
+
+## Merchant API (the shop calls these, with an API key)
+POST /api/payments        create a payment
+GET  /api/payments/:id    check status
+
+## Checkout (the buyer's page)
+GET  /api/checkout/:id    payment info for the checkout page
+
+## Bank simulator
+POST /api/simulator/bank/pay    { paymentId, result: "success" | "failed" }
+
+## Webhook (gateway calls the shop)
+POST {merchant webhookUrl}      { paymentId, orderId, status } + signature header
+
+## Merchant dashboard (needs login)
+POST /api/auth/login
+GET  /api/dashboard/payments
+GET  /api/dashboard/payments/:id
